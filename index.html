@@ -7,13 +7,15 @@
 <style>
   :root {
     --bg-dark: #090b10;
-    --panel-bg: rgba(16, 20, 30, 0.84);
-    --border-subtle: rgba(255, 255, 255, 0.14);
+    --panel-bg: rgba(16, 20, 30, 0.86);
+    --border-subtle: rgba(255, 255, 255, 0.12);
     --torch-color: #ff6b2b;
-    --torch-glow: rgba(255, 107, 43, 0.48);
+    --torch-glow: rgba(255, 107, 43, 0.45);
     --chill-color: #38bdf8;
-    --chill-glow: rgba(56, 189, 248, 0.48);
+    --chill-glow: rgba(56, 189, 248, 0.45);
     --gold: #fbbf24;
+    --emerald: #10b981;
+    --rose: #f43f5e;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
   }
@@ -33,7 +35,7 @@
     height: 100%;
     background: var(--bg-dark);
     color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     overflow: hidden;
   }
 
@@ -83,7 +85,7 @@
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    padding: 8px 11px;
+    padding: 7px 10px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -102,7 +104,8 @@
   .hud-val {
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13.5px;
+    white-space: nowrap;
   }
 
   #timerVal.urgent {
@@ -112,7 +115,7 @@
 
   @keyframes pulseText {
     from { opacity: 1; }
-    to { opacity: 0.5; }
+    to { opacity: 0.45; }
   }
 
   .meters-bar {
@@ -126,12 +129,20 @@
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 6px 10px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .meter-card.meter-highlight {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+    position: relative;
+    z-index: 16;
   }
 
   .meter-top {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     margin-bottom: 4px;
     color: var(--text-muted);
   }
@@ -160,11 +171,11 @@
   .hud-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     pointer-events: auto;
   }
 
-  #helpBtn, #soundBtn {
+  .icon-btn {
     width: 34px;
     height: 34px;
     border-radius: 11px;
@@ -177,37 +188,45 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
   }
 
-  #helpBtn:active, #soundBtn:active {
+  .icon-btn:active {
     transform: scale(0.94);
   }
 
   #finishBtn {
     background: linear-gradient(135deg, #10b981, #059669);
     color: #fff;
-    border: none;
+    border: 1.5px solid transparent;
     border-radius: 12px;
-    padding: 9px 12px;
-    font-weight: 700;
-    font-size: 12px;
+    padding: 8px 11px;
+    font-weight: 800;
+    font-size: 11.5px;
     letter-spacing: 0.04em;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    white-space: nowrap;
   }
 
   #finishBtn:active {
     transform: scale(0.95);
   }
 
+  #finishBtn.coach-highlight {
+    animation: coachPulse 1.15s infinite;
+    position: relative;
+    z-index: 26;
+  }
+
   /* Gesture Hint Banner */
   #gestureHint {
     position: absolute;
-    top: 124px;
+    top: 122px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.76);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(15, 23, 42, 0.74);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 99px;
     padding: 5px 14px;
     font-size: 11px;
@@ -215,23 +234,23 @@
     white-space: nowrap;
     pointer-events: none;
     z-index: 8;
-    transition: opacity 0.25s ease;
+    opacity: 0.92;
   }
 
-  /* Interactive Guided Tutorial Coach Card */
+  /* Interactive Guided 6-Step Tutorial Card */
   #tutorialCard {
     position: absolute;
-    top: 116px;
-    left: 14px;
-    right: 14px;
-    background: rgba(15, 23, 42, 0.94);
+    top: 114px;
+    left: 12px;
+    right: 12px;
+    background: rgba(15, 23, 42, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1.5px solid rgba(251, 191, 36, 0.7);
     border-radius: 18px;
     padding: 11px 14px;
     z-index: 25;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -249,7 +268,7 @@
   }
 
   .tut-step-tag {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -259,16 +278,12 @@
   #skipTutBtn {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #f1f5f9;
+    color: #e2e8f0;
     border-radius: 8px;
-    padding: 5px 11px;
+    padding: 4px 10px;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
-  }
-
-  #skipTutBtn:active {
-    transform: scale(0.95);
   }
 
   .tut-body {
@@ -278,11 +293,11 @@
   }
 
   .tut-icon {
-    font-size: 26px;
+    font-size: 25px;
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.06);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -291,20 +306,26 @@
 
   .tut-text h3 {
     margin: 0 0 2px;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 800;
     color: #fff;
   }
 
   .tut-text p {
     margin: 0;
-    font-size: 12px;
+    font-size: 11.8px;
     line-height: 1.38;
     color: #cbd5e1;
   }
 
+  .tut-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .tut-progress-track {
-    width: 100%;
+    flex: 1;
     height: 6px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 99px;
@@ -319,7 +340,37 @@
     transition: width 0.08s linear;
   }
 
-  /* Coach Pulse Highlight on Thumb Pads */
+  #tutNextBtn {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #090b10;
+    border: none;
+    border-radius: 9px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #tutNextBtn.hidden {
+    display: none;
+  }
+
+  /* Game-Pausing Spotlight Dimmer & Micro-Celebration Toast */
+  #spotlightDimmer {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 11, 16, 0.72);
+    z-index: 11;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  #spotlightDimmer.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   @keyframes coachPulse {
     0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85); border-color: #fbbf24; }
     70% { box-shadow: 0 0 0 14px rgba(251, 191, 36, 0); border-color: #fde047; }
@@ -328,14 +379,41 @@
 
   .thumb-pad.coach-highlight {
     animation: coachPulse 1.15s infinite;
+    position: relative;
+    z-index: 15;
+  }
+
+  /* Below the glass, clear of the tutorial card and its button */
+  #tutToast {
+    position: absolute;
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 124px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.95);
+    background: rgba(16, 185, 129, 0.96);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 8px 18px;
+    border-radius: 99px;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
+    z-index: 28;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
+  }
+
+  #tutToast.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
   }
 
   /* Bottom Mobile Two-Thumb Controls */
   #controls {
     position: absolute;
     bottom: max(18px, env(safe-area-inset-bottom));
-    left: 16px;
-    right: 16px;
+    left: 14px;
+    right: 14px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -345,8 +423,8 @@
   }
 
   .thumb-pad {
-    width: 128px;
-    height: 108px;
+    width: 130px;
+    height: 110px;
     border-radius: 26px;
     display: flex;
     flex-direction: column;
@@ -363,44 +441,44 @@
   }
 
   .thumb-pad .icon {
-    font-size: 25px;
+    font-size: 26px;
     line-height: 1;
   }
 
   .thumb-pad .title {
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .thumb-pad .sub {
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 600;
     opacity: 0.85;
   }
 
   #torchPad {
-    background: linear-gradient(160deg, rgba(255, 107, 43, 0.26), rgba(180, 50, 15, 0.38));
-    border: 2px solid rgba(255, 107, 43, 0.58);
+    background: linear-gradient(160deg, rgba(255, 107, 43, 0.24), rgba(180, 50, 15, 0.35));
+    border: 2px solid rgba(255, 107, 43, 0.55);
     color: #ffedd5;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
   #torchPad.active {
     transform: scale(0.94);
-    background: linear-gradient(160deg, rgba(255, 107, 43, 0.62), rgba(220, 65, 20, 0.72));
+    background: linear-gradient(160deg, rgba(255, 107, 43, 0.58), rgba(220, 65, 20, 0.68));
     border-color: #fb923c;
     box-shadow: 0 0 32px var(--torch-glow);
   }
 
   #chillPad {
-    background: linear-gradient(160deg, rgba(56, 189, 248, 0.24), rgba(14, 116, 144, 0.36));
-    border: 2px solid rgba(56, 189, 248, 0.58);
+    background: linear-gradient(160deg, rgba(56, 189, 248, 0.22), rgba(14, 116, 144, 0.34));
+    border: 2px solid rgba(56, 189, 248, 0.55);
     color: #e0f2fe;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
   #chillPad.active {
     transform: scale(0.94);
-    background: linear-gradient(160deg, rgba(56, 189, 248, 0.58), rgba(2, 132, 199, 0.68));
+    background: linear-gradient(160deg, rgba(56, 189, 248, 0.55), rgba(2, 132, 199, 0.65));
     border-color: #7dd3fc;
     box-shadow: 0 0 32px var(--chill-glow);
   }
@@ -429,7 +507,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Overlays (Menu, Result, How To Play) */
+  /* Overlays (Menu, Preview, Result, How To Play) */
   .overlay {
     position: absolute;
     inset: 0;
@@ -443,7 +521,7 @@
     padding: 20px;
     text-align: center;
     z-index: 30;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
     overflow-y: auto;
   }
 
@@ -451,6 +529,14 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+  }
+
+  .menu-topbar {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    display: flex;
+    gap: 8px;
   }
 
   .badge {
@@ -495,7 +581,7 @@
 
   .order-btn {
     background: rgba(30, 41, 59, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
     padding: 10px 14px;
     color: #f8fafc;
@@ -509,7 +595,7 @@
 
   .order-btn:hover, .order-btn.selected {
     border-color: #fb923c;
-    background: rgba(255, 107, 43, 0.22);
+    background: rgba(255, 107, 43, 0.18);
   }
 
   .order-btn span.meta {
@@ -530,7 +616,7 @@
     cursor: pointer;
     box-shadow: 0 10px 28px rgba(234, 88, 12, 0.45);
     width: 100%;
-    max-width: 280px;
+    max-width: 290px;
   }
 
   .primary-btn:active {
@@ -538,21 +624,27 @@
   }
 
   .secondary-btn {
-    margin-top: 10px;
-    background: rgba(255, 255, 255, 0.09);
+    margin-top: 9px;
+    background: rgba(255, 255, 255, 0.08);
     color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 14px;
     padding: 11px 22px;
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     width: 100%;
-    max-width: 280px;
+    max-width: 290px;
   }
 
   .secondary-btn:active {
     transform: scale(0.97);
+  }
+
+  .music-note {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
   }
 
   /* Control Guide Modal Grid */
@@ -567,8 +659,8 @@
   }
 
   .guide-item {
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(30, 41, 59, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
     padding: 11px 13px;
     display: flex;
@@ -581,7 +673,7 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.07);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -613,7 +705,7 @@
   .score-box {
     width: 100%;
     max-width: 320px;
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.85);
     border: 1px solid var(--border-subtle);
     border-radius: 18px;
     padding: 14px 18px;
@@ -652,6 +744,12 @@
   #previewBanner.hidden {
     display: none;
   }
+  /* Long commission names shrink so ANNEAL always fits on narrow phones */
+  .hud-row { gap: 6px; }
+  .hud-actions { flex: none; }
+  #menuPillBtn { flex: 0 1 auto; min-width: 0; }
+  #menuPillBtn > div { min-width: 0; }
+  #orderNameHud, #menuPillBtn .hud-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 <script src="https://play.sinbadstudios.com/playtest/shim.js" data-game="glassbalance"></script>
 </head>
@@ -675,22 +773,22 @@
         </div>
       </div>
       <div class="hud-actions">
-        <button id="soundBtn" title="Toggle Sound">🔊</button>
-        <button id="helpBtn" title="Controls Guide">?</button>
-        <button id="finishBtn">ANNEAL ✓</button>
+        <button id="muteHudBtn" class="icon-btn" type="button" title="Toggle Music &amp; SFX">🔊</button>
+        <button id="helpBtn" class="icon-btn" type="button" title="Controls Guide">?</button>
+        <button id="finishBtn" type="button">ANNEAL ✓</button>
       </div>
     </div>
 
     <div class="meters-bar">
-      <div class="meter-card">
+      <div class="meter-card" id="matchCard">
         <div class="meter-top"><span>MATCH</span><span id="matchVal">0%</span></div>
         <div class="track"><div class="fill" id="matchFill" style="background:#10b981;"></div></div>
       </div>
-      <div class="meter-card">
+      <div class="meter-card" id="rpmCard">
         <div class="meter-top"><span>SPIN RPM</span><span id="rpmVal">0</span></div>
         <div class="track"><div class="fill" id="rpmFill" style="background:#38bdf8;"></div></div>
       </div>
-      <div class="meter-card">
+      <div class="meter-card" id="stressCard">
         <div class="meter-top"><span>STRESS</span><span id="stressVal">0%</span></div>
         <div class="track"><div class="fill" id="stressFill" style="background:#f43f5e;"></div></div>
       </div>
@@ -699,23 +797,29 @@
 
   <div id="gestureHint">↕ Drag screen to move nozzle • ↔ Swipe to spin pipe</div>
 
-  <!-- Interactive Step-by-Step Tutorial Banner -->
+  <!-- Interactive 6-Step Tutorial Banner -->
   <div id="tutorialCard" class="hidden">
     <div class="tut-header">
-      <span class="tut-step-tag" id="tutStepTag">STEP 1 OF 4 • INTERACTIVE TRAINING</span>
+      <span class="tut-step-tag" id="tutStepTag">STEP 1 OF 6 • INTERACTIVE TRAINING</span>
       <button id="skipTutBtn" type="button">SKIP</button>
     </div>
     <div class="tut-body">
       <div class="tut-icon" id="tutIcon">🔥</div>
       <div class="tut-text">
         <h3 id="tutTitle">Heat &amp; Inflate Glass</h3>
-        <p id="tutDesc">Press and hold the bottom-left <strong>TORCH</strong> pad to soften and expand the molten glass.</p>
+        <p id="tutDesc">Press and hold the bottom-left TORCH pad to soften and expand the molten glass.</p>
       </div>
     </div>
-    <div class="tut-progress-track">
-      <div id="tutProgressFill"></div>
+    <div class="tut-footer">
+      <div class="tut-progress-track">
+        <div id="tutProgressFill"></div>
+      </div>
+      <button id="tutNextBtn" type="button" class="hidden">GOT IT →</button>
     </div>
   </div>
+
+  <div id="spotlightDimmer" class="hidden"></div>
+  <div id="tutToast">✓ Nice!</div>
 
   <div id="previewBanner" class="hidden">
     <div class="badge" style="margin-bottom:4px;">Inspect Blueprint</div>
@@ -733,7 +837,7 @@
     <div class="center-dial">
       <div class="nozzle-readout">
         NOZZLE TEMP
-        <strong id="tempReadout">680°C</strong>
+        <strong id="tempReadout">640°C</strong>
       </div>
     </div>
 
@@ -746,6 +850,9 @@
 
   <!-- Main Menu Overlay -->
   <div class="overlay" id="menuOverlay">
+    <div class="menu-topbar">
+      <button id="muteMenuBtn" class="icon-btn" type="button" title="Toggle Music &amp; SFX">🔊</button>
+    </div>
     <div class="badge">Hot Glass Studio</div>
     <h1>GlassBalance</h1>
     <p class="desc">
@@ -753,8 +860,9 @@
     </p>
     <div class="order-grid" id="orderList"></div>
     <button class="primary-btn" id="startBtn" type="button">IGNITE FURNACE</button>
-    <button class="secondary-btn" id="practiceTutBtn" type="button">🎓 INTERACTIVE TUTORIAL</button>
+    <button class="secondary-btn" id="practiceTutBtn" type="button">🎓 INTERACTIVE TUTORIAL (6 STEPS)</button>
     <button class="secondary-btn" id="openGuideBtn" type="button">📖 CONTROLS &amp; RULES</button>
+    <div class="music-note">♪ Dual copyright-free procedural soundtrack (Menu &amp; Studio)</div>
   </div>
 
   <!-- Controls & Rules Reference Modal -->
@@ -765,33 +873,33 @@
       <div class="guide-item">
         <div class="guide-icon">🔥</div>
         <div class="guide-info">
-          <strong>Hold Left Pad — TORCH</strong>
+          <strong>Hold Left Pad — TORCH (Space / F)</strong>
           <span>Heats the active slice (+440°C/s). Above 500°C, internal air pressure inflates the glass outward.</span>
         </div>
       </div>
       <div class="guide-item">
         <div class="guide-icon">❄️</div>
         <div class="guide-info">
-          <strong>Hold Right Pad — CHILL JET</strong>
+          <strong>Hold Right Pad — CHILL JET (C / Shift)</strong>
           <span>Rapidly cools the slice (-580°C/s) to freeze thin necks. <em>Warning:</em> blasting white-hot glass (&gt;1040°C) builds Stress and shatters it!</span>
         </div>
       </div>
       <div class="guide-item">
         <div class="guide-icon">↕️</div>
         <div class="guide-info">
-          <strong>Vertical Drag — Slide Nozzle</strong>
-          <span>Drag up or down anywhere on the center canvas to aim the thermal beam along the glass axis.</span>
+          <strong>Vertical Drag — Slide Nozzle (W / S / ↑ / ↓)</strong>
+          <span>Drag up or down anywhere on the center canvas to aim the thermal beam along the 64-ring glass axis.</span>
         </div>
       </div>
       <div class="guide-item">
         <div class="guide-icon">↔️</div>
         <div class="guide-info">
-          <strong>Horizontal Swipe — Spin Blowpipe</strong>
-          <span>Flick left or right across the canvas to keep Spin RPM high so molten glass doesn't droop from gravity.</span>
+          <strong>Horizontal Swipe — Spin Pipe (A / D / ← / →)</strong>
+          <span>Flick left or right across the canvas to keep Spin RPM above 95 so molten glass doesn't droop from gravity.</span>
         </div>
       </div>
     </div>
-    <button class="primary-btn" id="startTutFromGuideBtn" type="button">TRY HANDS-ON TUTORIAL</button>
+    <button class="primary-btn" id="startTutFromGuideBtn" type="button">TRY 6-STEP TUTORIAL</button>
     <button class="secondary-btn" id="closeGuideBtn" type="button">GOT IT</button>
   </div>
 
@@ -817,15 +925,85 @@
 <script>
 (() => {
   // =========================================================================
-  // 1. PROCEDURAL WEB AUDIO ENGINE
+  // 0. DOM REFERENCES (DECLARED FIRST — ZERO ReferenceErrors)
   // =========================================================================
-  class SoundEngine {
+  const appEl = document.getElementById('app');
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const orderNameHudEl = document.getElementById('orderNameHud');
+  const timerValEl = document.getElementById('timerVal');
+  const muteHudBtn = document.getElementById('muteHudBtn');
+  const muteMenuBtn = document.getElementById('muteMenuBtn');
+  const helpBtn = document.getElementById('helpBtn');
+  const finishBtn = document.getElementById('finishBtn');
+
+  const matchCardEl = document.getElementById('matchCard');
+  const rpmCardEl = document.getElementById('rpmCard');
+  const stressCardEl = document.getElementById('stressCard');
+  const matchValEl = document.getElementById('matchVal');
+  const matchFillEl = document.getElementById('matchFill');
+  const rpmValEl = document.getElementById('rpmVal');
+  const rpmFillEl = document.getElementById('rpmFill');
+  const stressValEl = document.getElementById('stressVal');
+  const stressFillEl = document.getElementById('stressFill');
+  const tempReadoutEl = document.getElementById('tempReadout');
+
+  const gestureHintEl = document.getElementById('gestureHint');
+  const previewBannerEl = document.getElementById('previewBanner');
+  const previewTitleEl = document.getElementById('previewTitle');
+
+  const torchPad = document.getElementById('torchPad');
+  const chillPad = document.getElementById('chillPad');
+
+  const tutorialCardEl = document.getElementById('tutorialCard');
+  const tutStepTagEl = document.getElementById('tutStepTag');
+  const tutIconEl = document.getElementById('tutIcon');
+  const tutTitleEl = document.getElementById('tutTitle');
+  const tutDescEl = document.getElementById('tutDesc');
+  const tutProgressFillEl = document.getElementById('tutProgressFill');
+  const tutNextBtn = document.getElementById('tutNextBtn');
+  const skipTutBtn = document.getElementById('skipTutBtn');
+  const spotlightDimmerEl = document.getElementById('spotlightDimmer');
+  const tutToastEl = document.getElementById('tutToast');
+
+  const menuOverlayEl = document.getElementById('menuOverlay');
+  const orderListEl = document.getElementById('orderList');
+  const startBtn = document.getElementById('startBtn');
+  const practiceTutBtn = document.getElementById('practiceTutBtn');
+  const openGuideBtn = document.getElementById('openGuideBtn');
+
+  const guideOverlayEl = document.getElementById('guideOverlay');
+  const startTutFromGuideBtn = document.getElementById('startTutFromGuideBtn');
+  const closeGuideBtn = document.getElementById('closeGuideBtn');
+
+  const resultOverlayEl = document.getElementById('resultOverlay');
+  const resultBadgeEl = document.getElementById('resultBadge');
+  const resultTitleEl = document.getElementById('resultTitle');
+  const resultStarsEl = document.getElementById('resultStars');
+  const resMatchEl = document.getElementById('resMatch');
+  const resSymEl = document.getElementById('resSym');
+  const resIntegrityEl = document.getElementById('resIntegrity');
+  const resTotalEl = document.getElementById('resTotal');
+  const nextBtn = document.getElementById('nextBtn');
+  const retryBtn = document.getElementById('retryBtn');
+
+  // =========================================================================
+  // 1. PROCEDURAL COPYRIGHT-FREE WEB AUDIO ENGINE (DUAL-TRACK BGM + SFX)
+  // =========================================================================
+  class StudioAudioEngine {
     constructor() {
       this.ctx = null;
+      this.masterGain = null;
       this.torchGain = null;
       this.chillGain = null;
+      this.menuBus = null;
+      this.gameBus = null;
       this.initialized = false;
       this.muted = false;
+      this.currentTrack = 'menu'; // 'menu' | 'game'
+      this.musicTimer = null;
+      this.beatIndex = 0;
     }
 
     init() {
@@ -840,6 +1018,20 @@
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
 
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : 1.0;
+        this.masterGain.connect(this.ctx.destination);
+
+        // Separate music buses for smooth crossfading
+        this.menuBus = this.ctx.createGain();
+        this.menuBus.gain.value = this.currentTrack === 'menu' ? 0.22 : 0.0;
+        this.menuBus.connect(this.masterGain);
+
+        this.gameBus = this.ctx.createGain();
+        this.gameBus.gain.value = this.currentTrack === 'game' ? 0.18 : 0.0;
+        this.gameBus.connect(this.masterGain);
+
+        // Noise buffer for torch roar & chill jet hiss
         const bufferSize = this.ctx.sampleRate * 2;
         const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
@@ -859,7 +1051,7 @@
         torchFilter.frequency.value = 260;
         this.torchGain = this.ctx.createGain();
         this.torchGain.gain.value = 0;
-        torchSrc.connect(torchFilter).connect(this.torchGain).connect(this.ctx.destination);
+        torchSrc.connect(torchFilter).connect(this.torchGain).connect(this.masterGain);
         torchSrc.start();
 
         const chillSrc = this.ctx.createBufferSource();
@@ -871,34 +1063,127 @@
         chillFilter.Q.value = 2.2;
         this.chillGain = this.ctx.createGain();
         this.chillGain.gain.value = 0;
-        chillSrc.connect(chillFilter).connect(this.chillGain).connect(this.ctx.destination);
+        chillSrc.connect(chillFilter).connect(this.chillGain).connect(this.masterGain);
         chillSrc.start();
 
         this.initialized = true;
+        this.startMusicScheduler();
       } catch (err) {
-        console.warn('Web Audio initialization skipped:', err);
+        console.warn('Web Audio unavailable:', err);
       }
     }
 
     toggleMute() {
       this.muted = !this.muted;
-      if (this.muted) {
-        this.updateLoops(false, false);
+      const icon = this.muted ? '🔇' : '🔊';
+      muteHudBtn.textContent = icon;
+      muteMenuBtn.textContent = icon;
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 1.0, this.ctx.currentTime, 0.04);
       }
-      return this.muted;
+    }
+
+    setTrack(trackName) {
+      this.currentTrack = trackName;
+      if (!this.initialized || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const toMenu = trackName === 'menu';
+      this.menuBus.gain.setTargetAtTime(toMenu ? 0.22 : 0.0, now, 0.55);
+      this.gameBus.gain.setTargetAtTime(toMenu ? 0.0 : 0.19, now, 0.55);
+    }
+
+    startMusicScheduler() {
+      if (this.musicTimer) return;
+      // Warm ambient Menu chords (Fmaj7 - Dm7 - Am7 - Cmaj7)
+      const menuChords = [
+        [174.61, 220.00, 261.63, 329.63],
+        [146.83, 220.00, 261.63, 349.23],
+        [164.81, 196.00, 246.94, 329.63],
+        [130.81, 196.00, 246.94, 329.63]
+      ];
+      // Relaxing lo-fi In-Game pentatonic groove
+      const gameBass = [130.81, 130.81, 146.83, 146.83, 164.81, 164.81, 174.61, 196.00];
+      const gamePluck = [523.25, 659.25, 587.33, 440.00, 523.25, 783.99, 659.25, 587.33];
+
+      const stepMs = 420; // ~71 BPM relaxed 8th-note feel
+      this.musicTimer = setInterval(() => {
+        if (!this.initialized || !this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const step = this.beatIndex++;
+
+        // --- Menu Ambient Pad & Soft Mallet ---
+        if (this.menuBus.gain.value > 0.01) {
+          if (step % 8 === 0) {
+            const chord = menuChords[(Math.floor(step / 8)) % menuChords.length];
+            chord.forEach((freq) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.11, now + 0.45);
+              g.gain.exponentialRampToValueAtTime(0.0005, now + 3.2);
+              osc.connect(g).connect(this.menuBus);
+              osc.start(now);
+              osc.stop(now + 3.3);
+            });
+          }
+          if (step % 4 === 2) {
+            const chord = menuChords[(Math.floor(step / 8)) % menuChords.length];
+            const note = chord[step % chord.length] * 2;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(note, now);
+            g.gain.setValueAtTime(0.06, now);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + 0.9);
+            osc.connect(g).connect(this.menuBus);
+            osc.start(now);
+            osc.stop(now + 0.95);
+          }
+        }
+
+        // --- In-Game Lo-Fi Crafting Groove ---
+        if (this.gameBus.gain.value > 0.01) {
+          // Warm bass pulse on beats
+          if (step % 2 === 0) {
+            const bassFreq = gameBass[(Math.floor(step / 2)) % gameBass.length];
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(bassFreq, now);
+            g.gain.setValueAtTime(0.18, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+            osc.connect(g).connect(this.gameBus);
+            osc.start(now);
+            osc.stop(now + 0.55);
+          }
+          // Soft lo-fi chime pluck
+          if (step % 2 === 1 || step % 8 === 0) {
+            const pFreq = gamePluck[step % gamePluck.length];
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(pFreq, now);
+            g.gain.setValueAtTime(0.09, now);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+            osc.connect(g).connect(this.gameBus);
+            osc.start(now);
+            osc.stop(now + 0.48);
+          }
+        }
+      }, stepMs);
     }
 
     updateLoops(torchActive, chillActive) {
       if (!this.initialized || !this.ctx) return;
       const now = this.ctx.currentTime;
-      const tGain = (!this.muted && torchActive) ? 0.28 : 0.0;
-      const cGain = (!this.muted && chillActive) ? 0.22 : 0.0;
-      this.torchGain.gain.setTargetAtTime(tGain, now, 0.05);
-      this.chillGain.gain.setTargetAtTime(cGain, now, 0.04);
+      this.torchGain.gain.setTargetAtTime(torchActive ? 0.28 : 0.0, now, 0.05);
+      this.chillGain.gain.setTargetAtTime(chillActive ? 0.22 : 0.0, now, 0.04);
     }
 
     playWhoosh(speed) {
-      if (!this.initialized || !this.ctx || this.muted) return;
+      if (!this.initialized || !this.ctx) return;
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
@@ -908,13 +1193,13 @@
       osc.frequency.exponentialRampToValueAtTime(60, now + 0.18);
       gain.gain.setValueAtTime(0.08, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-      osc.connect(gain).connect(this.ctx.destination);
+      osc.connect(gain).connect(this.masterGain);
       osc.start(now);
       osc.stop(now + 0.19);
     }
 
     playStepChime() {
-      if (!this.initialized || !this.ctx || this.muted) return;
+      if (!this.initialized || !this.ctx) return;
       const now = this.ctx.currentTime;
       [587.33, 880].forEach((freq, i) => {
         const osc = this.ctx.createOscillator();
@@ -923,14 +1208,14 @@
         osc.frequency.setValueAtTime(freq, now + i * 0.07);
         gain.gain.setValueAtTime(0.11, now + i * 0.07);
         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.32);
-        osc.connect(gain).connect(this.ctx.destination);
+        osc.connect(gain).connect(this.masterGain);
         osc.start(now + i * 0.07);
         osc.stop(now + i * 0.07 + 0.34);
       });
     }
 
     playShatter() {
-      if (!this.initialized || !this.ctx || this.muted) return;
+      if (!this.initialized || !this.ctx) return;
       const now = this.ctx.currentTime;
       for (let i = 0; i < 8; i++) {
         const osc = this.ctx.createOscillator();
@@ -941,14 +1226,14 @@
         osc.frequency.exponentialRampToValueAtTime(180, now + i * 0.025 + 0.22);
         gain.gain.setValueAtTime(0.14, now + i * 0.025);
         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.025 + 0.24);
-        osc.connect(gain).connect(this.ctx.destination);
+        osc.connect(gain).connect(this.masterGain);
         osc.start(now + i * 0.025);
         osc.stop(now + i * 0.025 + 0.25);
       }
     }
 
     playAnnealChime(scorePct) {
-      if (!this.initialized || !this.ctx || this.muted) return;
+      if (!this.initialized || !this.ctx) return;
       const now = this.ctx.currentTime;
       const notes = scorePct >= 85 ? [523.25, 659.25, 783.99, 1046.5] :
                     scorePct >= 65 ? [440, 554.37, 659.25] : [330, 392];
@@ -960,14 +1245,14 @@
         osc.frequency.setValueAtTime(freq, t);
         gain.gain.setValueAtTime(0.14, t);
         gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.85);
-        osc.connect(gain).connect(this.ctx.destination);
+        osc.connect(gain).connect(this.masterGain);
         osc.start(t);
         osc.stop(t + 0.9);
       });
     }
   }
 
-  const sfx = new SoundEngine();
+  const sfx = new StudioAudioEngine();
 
   // =========================================================================
   // 2. COMMISSIONS & RADIAL SILHOUETTE PROFILES (N = 64 AXIAL RINGS)
@@ -1101,7 +1386,7 @@
       }
     }
 
-    step(dt, torchActive, chillActive, disableShatter = false) {
+    step(dt, torchActive, chillActive, safeTutorialMode = false) {
       if (this.shattered) return;
 
       this.pipeAngle += this.omega * dt;
@@ -1125,7 +1410,7 @@
         }
         if (chillActive) {
           dT -= 580 * influence * dt;
-          if (!disableShatter && ring.temperature > T_SHOCK_THRESHOLD && influence > 0.45) {
+          if (!safeTutorialMode && ring.temperature > T_SHOCK_THRESHOLD && influence > 0.45) {
             ring.stress += 0.88 * influence * dt;
           }
         }
@@ -1140,7 +1425,9 @@
         const rightT = i < N - 1 ? this.rings[i + 1].temperature : ring.temperature;
         const diffusion = 14.0 * (leftT + rightT - 2 * ring.temperature) * dt;
 
-        nextTemp[i] = Math.max(T_AMBIENT, Math.min(1200, ring.temperature + dT + diffusion));
+        // Cap safely at 880C during step 4 of the tutorial so players never shatter while learning
+        const maxAllowedTemp = safeTutorialMode ? 880 : 1200;
+        nextTemp[i] = Math.max(T_AMBIENT, Math.min(maxAllowedTemp, ring.temperature + dT + diffusion));
       }
 
       const pInternal = 46.0;
@@ -1178,7 +1465,7 @@
       }
 
       this.maxStress = peakStress;
-      if (!disableShatter && this.maxStress >= 1.0) {
+      if (!safeTutorialMode && this.maxStress >= 1.0) {
         this.shattered = true;
       }
     }
@@ -1208,55 +1495,125 @@
   }
 
   // =========================================================================
-  // 4. INTERACTIVE GUIDED TUTORIAL CONTROLLER
+  // 4. SHARED STATE & DETAILED 6-STEP INTERACTIVE TUTORIAL
   // =========================================================================
   const TUTORIAL_KEY = 'glassbalance_tutorial_seen_v2';
   const TUTORIAL_STEPS = [
     {
       icon: '🔥',
-      title: '1. Heat & Inflate Glass',
-      desc: 'Hold the left TORCH pad (or Space/F) to heat and expand the middle of the glass.',
+      title: '1. Ignite & Inflate (Torch)',
+      desc: 'Hold the bottom-left TORCH pad (or Space/F). Above 500°C, molten glass softens so internal air pressure inflates it outward.',
       highlight: 'torch',
+      meterHighlight: null,
       gestureDemo: null,
-      goal: 1.2
+      mode: 'progress',
+      goal: 1.2,
+      toast: '✓ Heated & Inflated!'
     },
     {
       icon: '↕️',
       title: '2. Aim the Thermal Nozzle',
-      desc: 'Drag UP or DOWN anywhere on the center screen to slide the thermal beam along the glass.',
+      desc: 'Drag UP or DOWN anywhere on the center glass (or W/S) to slide the thermal beam across the 64 axial rings.',
       highlight: null,
+      meterHighlight: null,
       gestureDemo: 'vertical',
-      goal: 0.25
+      mode: 'progress',
+      goal: 0.26,
+      toast: '✓ Nozzle Aimed!'
     },
     {
       icon: '↔️',
-      title: '3. Spin Against Gravity',
-      desc: 'Swipe LEFT or RIGHT across the glass to spin the blowpipe past 95 RPM so hot glass stays centered.',
+      title: '3. Turn Faster Against Gravity',
+      desc: 'Swipe LEFT or RIGHT quickly (or A/D) to spin the blowpipe past 95 RPM so hot glass stays centered without drooping.',
       highlight: null,
+      meterHighlight: 'rpm',
       gestureDemo: 'horizontal',
-      goal: 95
+      mode: 'progress',
+      goal: 95,
+      toast: '✓ Fast Spin Locked!'
     },
     {
       icon: '❄️',
-      title: '4. Quench & Lock Shape',
-      desc: 'Hold the right CHILL JET pad (or C/Shift) to cool and freeze the glass into place.',
+      title: '4. Cool & Lock Shape (Chill Jet)',
+      desc: 'Hold the right CHILL JET pad (or C/Shift) to freeze delicate curves. Temp is safely capped at 880°C for training.',
       highlight: 'chill',
+      meterHighlight: null,
       gestureDemo: null,
-      goal: 1.0
+      mode: 'progress',
+      goal: 1.0,
+      toast: '✓ Shape Quenched!'
+    },
+    {
+      icon: '⚠️',
+      title: '5. Watch Thermal Shock Stress',
+      desc: 'During real rounds, blasting white-hot glass (>1040°C) with Chill Jet raises STRESS. At 100%, the glass shatters! Tap GOT IT to continue.',
+      highlight: null,
+      meterHighlight: 'stress',
+      gestureDemo: null,
+      mode: 'manual',
+      goal: 1.0,
+      toast: '✓ Thermal Shock Understood!'
+    },
+    {
+      icon: '✨',
+      title: '6. Match Blueprint & Anneal',
+      desc: 'Line up your glowing vessel with the golden dashed silhouette, then tap ANNEAL ✓ at the top right to finish and earn stars!',
+      highlight: 'finish',
+      meterHighlight: 'match',
+      gestureDemo: null,
+      mode: 'manual',
+      goal: 1.0,
+      toast: '✓ Training Complete!'
     }
   ];
+
+  const solver = new GlassSimSolver();
+  let selectedOrderIdx = 0;
+  let state = 'MENU'; // MENU | PREVIEW | SCULPTING | PAUSED_GUIDE | RESULT | SHATTER
+  let stateBeforeGuide = 'MENU';
+  let stateTimer = 0;
+  let roundTimeLeft = 45;
 
   let tutorialActive = false;
   let tutorialStepIdx = 0;
   let tutorialProgress = 0;
   let demoClock = 0;
+  let toastTimeout = null;
 
-  const tutorialCardEl = document.getElementById('tutorialCard');
-  const tutStepTagEl = document.getElementById('tutStepTag');
-  const tutIconEl = document.getElementById('tutIcon');
-  const tutTitleEl = document.getElementById('tutTitle');
-  const tutDescEl = document.getElementById('tutDesc');
-  const tutProgressFillEl = document.getElementById('tutProgressFill');
+  let torchHeld = false;
+  let chillHeld = false;
+  let activeDragPointerId = null;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+
+  const particles = [];
+  const keys = {};
+
+  function spawnParticle(x, y, vx, vy, color, size, life) {
+    particles.push({ x, y, vx, vy, color, size, life, maxLife: life });
+  }
+
+  function updatePadVisuals() {
+    torchPad.classList.toggle('active', torchHeld);
+    chillPad.classList.toggle('active', chillHeld);
+  }
+
+  function showTutToast(msg) {
+    tutToastEl.textContent = msg;
+    tutToastEl.classList.add('show');
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => tutToastEl.classList.remove('show'), 950);
+  }
+
+  function clearTutorialHighlights() {
+    torchPad.classList.remove('coach-highlight');
+    chillPad.classList.remove('coach-highlight');
+    finishBtn.classList.remove('coach-highlight');
+    matchCardEl.classList.remove('meter-highlight');
+    rpmCardEl.classList.remove('meter-highlight');
+    stressCardEl.classList.remove('meter-highlight');
+    spotlightDimmerEl.classList.add('hidden');
+  }
 
   function setTutorialStep(idx) {
     tutorialStepIdx = idx;
@@ -1266,21 +1623,47 @@
     tutIconEl.textContent = step.icon;
     tutTitleEl.textContent = step.title;
     tutDescEl.textContent = step.desc;
-    tutProgressFillEl.style.width = '0%';
+    tutProgressFillEl.style.width = step.mode === 'manual' ? '100%' : '0%';
+    tutNextBtn.classList.toggle('hidden', step.mode !== 'manual');
+    tutNextBtn.textContent = idx === TUTORIAL_STEPS.length - 1 ? 'START SCULPTING →' : 'GOT IT →';
 
     if (idx === 3) {
+      // Safe temperature prep for step 4
       solver.rings.forEach(r => {
         if (r.temperature > 880) r.temperature = 880;
         r.stress = 0;
       });
+    } else if (idx === 4) {
+      // Demonstrate stress bar safely rising to 55% then relaxing
+      solver.rings[Math.floor(N / 2)].stress = 0.55;
+      solver.maxStress = 0.55;
     }
 
-    torchPad.classList.toggle('coach-highlight', step.highlight === 'torch');
-    chillPad.classList.toggle('coach-highlight', step.highlight === 'chill');
+    clearTutorialHighlights();
+    if (step.highlight === 'torch') torchPad.classList.add('coach-highlight');
+    if (step.highlight === 'chill') chillPad.classList.add('coach-highlight');
+    if (step.highlight === 'finish') finishBtn.classList.add('coach-highlight');
+    if (step.meterHighlight === 'match') matchCardEl.classList.add('meter-highlight');
+    if (step.meterHighlight === 'rpm') rpmCardEl.classList.add('meter-highlight');
+    if (step.meterHighlight === 'stress') stressCardEl.classList.add('meter-highlight');
+
+    spotlightDimmerEl.classList.toggle('hidden', !(step.highlight === 'torch' || step.highlight === 'chill'));
+  }
+
+  function advanceTutorialStep() {
+    const step = TUTORIAL_STEPS[tutorialStepIdx];
+    sfx.playStepChime();
+    showTutToast(step.toast);
+    if (tutorialStepIdx + 1 < TUTORIAL_STEPS.length) {
+      setTutorialStep(tutorialStepIdx + 1);
+    } else {
+      endInteractiveTutorial(true);
+    }
   }
 
   function startInteractiveTutorial() {
     sfx.init();
+    sfx.setTrack('game');
     selectedOrderIdx = 0;
     solver.reset(ORDERS[0]);
     roundTimeLeft = 45;
@@ -1289,12 +1672,12 @@
     updatePadVisuals();
     particles.length = 0;
 
-    document.getElementById('orderNameHud').textContent = 'Studio Training';
-    document.getElementById('menuOverlay').classList.add('hidden');
-    document.getElementById('guideOverlay').classList.add('hidden');
-    document.getElementById('resultOverlay').classList.add('hidden');
-    document.getElementById('previewBanner').classList.add('hidden');
-    document.getElementById('gestureHint').style.display = 'none';
+    orderNameHudEl.textContent = 'Studio Training';
+    menuOverlayEl.classList.add('hidden');
+    guideOverlayEl.classList.add('hidden');
+    resultOverlayEl.classList.add('hidden');
+    previewBannerEl.classList.add('hidden');
+    gestureHintEl.style.display = 'none';
 
     tutorialActive = true;
     tutorialCardEl.classList.remove('hidden');
@@ -1305,13 +1688,14 @@
   function endInteractiveTutorial(launchRealRound) {
     tutorialActive = false;
     tutorialCardEl.classList.add('hidden');
-    torchPad.classList.remove('coach-highlight');
-    chillPad.classList.remove('coach-highlight');
-    document.getElementById('gestureHint').style.display = 'block';
+    clearTutorialHighlights();
+    gestureHintEl.style.display = 'block';
     try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (_) {}
 
     if (launchRealRound) {
       startRound(0);
+    } else {
+      sfx.setTrack('menu');
     }
   }
 
@@ -1319,6 +1703,7 @@
     if (!tutorialActive) return;
     demoClock += dt;
     const step = TUTORIAL_STEPS[tutorialStepIdx];
+    if (step.mode === 'manual') return;
 
     if (tutorialStepIdx === 0 && torchHeld) {
       tutorialProgress += dt;
@@ -1333,63 +1718,34 @@
     tutProgressFillEl.style.width = pct + '%';
 
     if (tutorialProgress >= step.goal) {
-      sfx.playStepChime();
-      if (tutorialStepIdx + 1 < TUTORIAL_STEPS.length) {
-        setTutorialStep(tutorialStepIdx + 1);
-      } else {
-        endInteractiveTutorial(true);
-      }
+      advanceTutorialStep();
     }
   }
 
   // =========================================================================
-  // 5. GAME STATE MACHINE & MULTI-TOUCH INPUT CONTROLLER
+  // 5. VESSEL GEOMETRY & STATE TRANSITIONS
   // =========================================================================
-  const canvas = document.getElementById('gameCanvas');
-  const ctx = canvas.getContext('2d');
-  const appEl = document.getElementById('app');
-
-  const solver = new GlassSimSolver();
-  let selectedOrderIdx = 0;
-  let state = 'MENU'; // MENU | PREVIEW | SCULPTING | PAUSED_GUIDE | RESULT | SHATTER
-  let stateTimer = 0;
-  let roundTimeLeft = 45;
-
-  let torchHeld = false;
-  let chillHeld = false;
-  let activeDragPointerId = null;
-  let lastPointerX = 0;
-  let lastPointerY = 0;
-
-  const particles = [];
-
-  function spawnParticle(x, y, vx, vy, color, size, life) {
-    particles.push({ x, y, vx, vy, color, size, life, maxLife: life });
+  function getVesselGeometry() {
+    const w = appEl.clientWidth;
+    const h = appEl.clientHeight;
+    const centerX = w * 0.5;
+    // Dynamically shift glass downward during active tutorial so the card never covers it
+    const cardBottom = tutorialActive ? tutorialCardEl.offsetTop + tutorialCardEl.offsetHeight + 24 : 0;
+    const baseTop = tutorialActive ? Math.max(256, h * 0.34, cardBottom) : Math.max(168, h * 0.23);
+    const bottomY = Math.min(h - 150, h * 0.77);
+    const height = Math.max(150, bottomY - baseTop);
+    const scale = Math.min(w / 340, height / 320);
+    return { w, h, centerX, topY: baseTop, bottomY, height, scale };
   }
-
-  // Populate Order Selection Menu
-  const orderListEl = document.getElementById('orderList');
-  ORDERS.forEach((ord, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'order-btn' + (idx === 0 ? ' selected' : '');
-    btn.innerHTML = `<span>${idx + 1}. ${ord.name}</span><span class="meta">${ord.difficulty} • ${ord.time}s</span>`;
-    btn.addEventListener('click', () => {
-      sfx.init();
-      selectedOrderIdx = idx;
-      document.querySelectorAll('.order-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
-    });
-    orderListEl.appendChild(btn);
-  });
 
   function startRound(idx) {
     sfx.init();
+    sfx.setTrack('game');
     if (tutorialActive) {
       tutorialActive = false;
       tutorialCardEl.classList.add('hidden');
-      torchPad.classList.remove('coach-highlight');
-      chillPad.classList.remove('coach-highlight');
-      document.getElementById('gestureHint').style.display = 'block';
+      clearTutorialHighlights();
+      gestureHintEl.style.display = 'block';
     }
 
     selectedOrderIdx = idx;
@@ -1401,12 +1757,12 @@
     updatePadVisuals();
     particles.length = 0;
 
-    document.getElementById('orderNameHud').textContent = order.name;
-    document.getElementById('previewTitle').textContent = order.name;
-    document.getElementById('menuOverlay').classList.add('hidden');
-    document.getElementById('guideOverlay').classList.add('hidden');
-    document.getElementById('resultOverlay').classList.add('hidden');
-    document.getElementById('previewBanner').classList.remove('hidden');
+    orderNameHudEl.textContent = order.name;
+    previewTitleEl.textContent = order.name;
+    menuOverlayEl.classList.add('hidden');
+    guideOverlayEl.classList.add('hidden');
+    resultOverlayEl.classList.add('hidden');
+    previewBannerEl.classList.remove('hidden');
 
     state = 'PREVIEW';
     stateTimer = 1.4;
@@ -1428,22 +1784,23 @@
     const res = solver.evaluate();
     window.Playtest?.progress(selectedOrderIdx + 1, res.total >= 50 ? 'won' : 'game over');
     sfx.playAnnealChime(res.total);
+    sfx.setTrack('menu');
 
-    document.getElementById('resultBadge').textContent = 'Annealing Complete';
-    document.getElementById('resultBadge').style.color = '#fbbf24';
-    document.getElementById('resultTitle').textContent =
+    resultBadgeEl.textContent = 'Annealing Complete';
+    resultBadgeEl.style.color = '#fbbf24';
+    resultTitleEl.textContent =
       res.total >= 90 ? 'Museum Masterpiece!' :
       res.total >= 75 ? 'Fine Studio Glass' :
       res.total >= 55 ? 'Passable Vessel' : 'Warped Gather';
 
     const stars = res.total >= 88 ? '★★★' : res.total >= 70 ? '★★☆' : res.total >= 50 ? '★☆☆' : '☆☆☆';
-    document.getElementById('resultStars').textContent = stars;
-    document.getElementById('resMatch').textContent = res.matchPct + '%';
-    document.getElementById('resSym').textContent = res.symPct + '%';
-    document.getElementById('resIntegrity').textContent = res.integrityPct + '%';
-    document.getElementById('resTotal').textContent = res.total + '%';
+    resultStarsEl.textContent = stars;
+    resMatchEl.textContent = res.matchPct + '%';
+    resSymEl.textContent = res.symPct + '%';
+    resIntegrityEl.textContent = res.integrityPct + '%';
+    resTotalEl.textContent = res.total + '%';
 
-    document.getElementById('resultOverlay').classList.remove('hidden');
+    resultOverlayEl.classList.remove('hidden');
     state = 'RESULT';
   }
 
@@ -1453,6 +1810,7 @@
     updatePadVisuals();
     sfx.updateLoops(false, false);
     sfx.playShatter();
+    sfx.setTrack('menu');
     window.Playtest?.progress(selectedOrderIdx + 1, 'game over');
 
     const geom = getVesselGeometry();
@@ -1476,15 +1834,15 @@
   }
 
   function showShatterScreen() {
-    document.getElementById('resultBadge').textContent = 'Thermal Shock Fracture';
-    document.getElementById('resultBadge').style.color = '#f87171';
-    document.getElementById('resultTitle').textContent = 'Glass Shattered!';
-    document.getElementById('resultStars').textContent = '💥';
-    document.getElementById('resMatch').textContent = '0%';
-    document.getElementById('resSym').textContent = '0%';
-    document.getElementById('resIntegrity').textContent = '0% (Fractured)';
-    document.getElementById('resTotal').textContent = '0%';
-    document.getElementById('resultOverlay').classList.remove('hidden');
+    resultBadgeEl.textContent = 'Thermal Shock Fracture';
+    resultBadgeEl.style.color = '#f87171';
+    resultTitleEl.textContent = 'Glass Shattered!';
+    resultStarsEl.textContent = '💥';
+    resMatchEl.textContent = '0%';
+    resSymEl.textContent = '0%';
+    resIntegrityEl.textContent = '0% (Fractured)';
+    resTotalEl.textContent = '0%';
+    resultOverlayEl.classList.remove('hidden');
     state = 'RESULT';
   }
 
@@ -1493,22 +1851,40 @@
     chillHeld = false;
     updatePadVisuals();
     sfx.updateLoops(false, false);
+    sfx.setTrack('menu');
     if (tutorialActive) {
       tutorialActive = false;
       tutorialCardEl.classList.add('hidden');
-      torchPad.classList.remove('coach-highlight');
-      chillPad.classList.remove('coach-highlight');
-      document.getElementById('gestureHint').style.display = 'block';
+      clearTutorialHighlights();
+      gestureHintEl.style.display = 'block';
     }
-    document.getElementById('previewBanner').classList.add('hidden');
-    document.getElementById('guideOverlay').classList.add('hidden');
-    document.getElementById('resultOverlay').classList.add('hidden');
-    document.getElementById('menuOverlay').classList.remove('hidden');
+    previewBannerEl.classList.add('hidden');
+    guideOverlayEl.classList.add('hidden');
+    resultOverlayEl.classList.add('hidden');
+    menuOverlayEl.classList.remove('hidden');
     state = 'MENU';
   }
 
-  // UI & Tutorial Button Listeners
-  document.getElementById('startBtn').addEventListener('click', () => {
+  // =========================================================================
+  // 6. EVENT LISTENERS & MULTI-TOUCH BINDINGS
+  // =========================================================================
+  ORDERS.forEach((ord, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'order-btn' + (idx === 0 ? ' selected' : '');
+    btn.innerHTML = `<span>${idx + 1}. ${ord.name}</span><span class="meta">${ord.difficulty} • ${ord.time}s</span>`;
+    btn.addEventListener('click', () => {
+      sfx.init();
+      selectedOrderIdx = idx;
+      document.querySelectorAll('.order-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+    });
+    orderListEl.appendChild(btn);
+  });
+
+  muteHudBtn.addEventListener('click', () => { sfx.init(); sfx.toggleMute(); });
+  muteMenuBtn.addEventListener('click', () => { sfx.init(); sfx.toggleMute(); });
+
+  startBtn.addEventListener('click', () => {
     let seen = false;
     try { seen = localStorage.getItem(TUTORIAL_KEY) === '1'; } catch (_) {}
     if (!seen && selectedOrderIdx === 0) {
@@ -1518,28 +1894,18 @@
     }
   });
 
-  document.getElementById('practiceTutBtn').addEventListener('click', startInteractiveTutorial);
-  document.getElementById('skipTutBtn').addEventListener('click', () => endInteractiveTutorial(true));
-  document.getElementById('startTutFromGuideBtn').addEventListener('click', startInteractiveTutorial);
-  document.getElementById('menuPillBtn').addEventListener('click', returnToMenu);
-  document.getElementById('resultMenuBtn').addEventListener('click', returnToMenu);
+  practiceTutBtn.addEventListener('click', startInteractiveTutorial);
+  tutNextBtn.addEventListener('click', advanceTutorialStep);
+  skipTutBtn.addEventListener('click', () => endInteractiveTutorial(true));
+  startTutFromGuideBtn.addEventListener('click', startInteractiveTutorial);
 
-  document.getElementById('soundBtn').addEventListener('click', () => {
-    sfx.init();
-    const isMuted = sfx.toggleMute();
-    document.getElementById('soundBtn').textContent = isMuted ? '🔇' : '🔊';
-  });
-
-  const guideOverlayEl = document.getElementById('guideOverlay');
-  let stateBeforeGuide = 'MENU';
-
-  document.getElementById('openGuideBtn').addEventListener('click', () => {
+  openGuideBtn.addEventListener('click', () => {
     sfx.init();
     stateBeforeGuide = state;
     guideOverlayEl.classList.remove('hidden');
   });
 
-  document.getElementById('helpBtn').addEventListener('click', () => {
+  helpBtn.addEventListener('click', () => {
     sfx.init();
     torchHeld = false;
     chillHeld = false;
@@ -1554,27 +1920,20 @@
     guideOverlayEl.classList.remove('hidden');
   });
 
-  document.getElementById('closeGuideBtn').addEventListener('click', () => {
+  closeGuideBtn.addEventListener('click', () => {
     guideOverlayEl.classList.add('hidden');
     if (state === 'PAUSED_GUIDE') {
       state = stateBeforeGuide;
     }
   });
 
-  document.getElementById('finishBtn').addEventListener('click', finishRound);
-  document.getElementById('retryBtn').addEventListener('click', () => startRound(selectedOrderIdx));
-  document.getElementById('nextBtn').addEventListener('click', () => {
+  document.getElementById('menuPillBtn').addEventListener('click', returnToMenu);
+  document.getElementById('resultMenuBtn').addEventListener('click', returnToMenu);
+  finishBtn.addEventListener('click', finishRound);
+  retryBtn.addEventListener('click', () => startRound(selectedOrderIdx));
+  nextBtn.addEventListener('click', () => {
     startRound((selectedOrderIdx + 1) % ORDERS.length);
   });
-
-  // Two-Thumb Multi-Touch Pad Bindings
-  const torchPad = document.getElementById('torchPad');
-  const chillPad = document.getElementById('chillPad');
-
-  function updatePadVisuals() {
-    torchPad.classList.toggle('active', torchHeld);
-    chillPad.classList.toggle('active', chillHeld);
-  }
 
   function bindThumbPad(el, onStateChange) {
     const activePointers = new Set();
@@ -1600,7 +1959,6 @@
   bindThumbPad(torchPad, (v) => { torchHeld = v; });
   bindThumbPad(chillPad, (v) => { chillHeld = v; });
 
-  // Center Canvas Gestures: Vertical Drag (Nozzle Y) & Horizontal Swipe (Spin Pipe)
   canvas.addEventListener('pointerdown', (e) => {
     sfx.init();
     if (activeDragPointerId === null) {
@@ -1643,13 +2001,22 @@
   canvas.addEventListener('pointerup', endCanvasDrag);
   canvas.addEventListener('pointercancel', endCanvasDrag);
 
-  // Desktop Keyboard Support
-  const keys = {};
+  // The soundtrack runs on a timer, so silence it while the tab is hidden.
+  document.addEventListener('visibilitychange', () => {
+    if (!sfx.ctx) return;
+    if (document.hidden) sfx.ctx.suspend().catch(() => {});
+    else sfx.ctx.resume().catch(() => {});
+  });
+
   window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+      e.preventDefault();
+    }
     keys[e.code] = true;
     if (e.code === 'KeyF' || e.code === 'Space') { torchHeld = true; updatePadVisuals(); }
     if (e.code === 'KeyC' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') { chillHeld = true; updatePadVisuals(); }
   });
+
   window.addEventListener('keyup', (e) => {
     keys[e.code] = false;
     if (e.code === 'KeyF' || e.code === 'Space') { torchHeld = false; updatePadVisuals(); }
@@ -1657,28 +2024,17 @@
   });
 
   // =========================================================================
-  // 6. BLACKBODY SHADER COLOR & 2.5D LATHE RENDERER
+  // 7. BLACKBODY SHADER COLOR & 2.5D LATHE RENDERER
   // =========================================================================
   function resizeCanvas() {
     const rect = appEl.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(rect.width * dpr));
-    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
-
-  function getVesselGeometry() {
-    const w = appEl.clientWidth || window.innerWidth;
-    const h = appEl.clientHeight || window.innerHeight;
-    const centerX = w * 0.5;
-    const baseTop = tutorialActive ? Math.max(246, h * 0.31) : Math.max(168, h * 0.23);
-    const bottomY = Math.min(h - 146, h * 0.77);
-    const height = Math.max(150, bottomY - baseTop);
-    const scale = Math.min(w / 340, height / 320);
-    return { w, h, centerX, topY: baseTop, bottomY, height, scale };
-  }
 
   function getRingColor(temp, tint) {
     const heat = Math.max(0, Math.min(1, (temp - 420) / 740));
@@ -1767,6 +2123,29 @@
     ctx.restore();
   }
 
+  function drawNozzleEmitter(x, y, dir, active, accentColor) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = active ? accentColor : '#475569';
+    ctx.beginPath();
+    ctx.moveTo(0, -8);
+    ctx.lineTo(dir * 16, -5);
+    ctx.lineTo(dir * 16, 5);
+    ctx.lineTo(0, 8);
+    ctx.closePath();
+    ctx.fill();
+
+    if (active) {
+      ctx.shadowColor = accentColor;
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(dir * 16, 0, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function render() {
     const geom = getVesselGeometry();
     const { w, h, centerX, topY, bottomY, height, scale } = geom;
@@ -1781,7 +2160,7 @@
     ctx.fillRect(0, 0, w, h);
 
     const pipeWidth = 14 * scale;
-    const topPipeLen = tutorialActive ? 22 : 68;
+    const topPipeLen = tutorialActive ? 18 : 68;
     ctx.fillStyle = '#334155';
     ctx.fillRect(centerX - pipeWidth / 2, topY - topPipeLen, pipeWidth, topPipeLen + 4);
     ctx.fillRect(centerX - pipeWidth / 2, bottomY - 4, pipeWidth, 44);
@@ -1845,8 +2224,9 @@
 
     // Target Blueprint Silhouette Overlay
     ctx.save();
-    ctx.strokeStyle = state === 'PREVIEW' ? 'rgba(251, 191, 36, 0.95)' : 'rgba(251, 191, 36, 0.72)';
-    ctx.lineWidth = state === 'PREVIEW' ? 3 : 2.2;
+    ctx.strokeStyle = (state === 'PREVIEW' || (tutorialActive && tutorialStepIdx === 5))
+      ? 'rgba(251, 191, 36, 0.98)' : 'rgba(251, 191, 36, 0.72)';
+    ctx.lineWidth = (state === 'PREVIEW' || (tutorialActive && tutorialStepIdx === 5)) ? 3.2 : 2.2;
     ctx.setLineDash([7, 5]);
 
     ctx.beginPath();
@@ -1927,36 +2307,13 @@
     renderGestureCoach(geom);
   }
 
-  function drawNozzleEmitter(x, y, dir, active, accentColor) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = active ? accentColor : '#475569';
-    ctx.beginPath();
-    ctx.moveTo(0, -8);
-    ctx.lineTo(dir * 16, -5);
-    ctx.lineTo(dir * 16, 5);
-    ctx.lineTo(0, 8);
-    ctx.closePath();
-    ctx.fill();
-
-    if (active) {
-      ctx.shadowColor = accentColor;
-      ctx.shadowBlur = 16;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.arc(dir * 16, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
   // =========================================================================
-  // 7. MAIN 60 FPS SIMULATION & HUD UPDATE LOOP
+  // 8. MAIN 60 FPS SIMULATION & HUD UPDATE LOOP
   // =========================================================================
   let lastFrameTime = performance.now();
 
   function tick(now) {
-    const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+    const dt = Math.min(0.033, Math.max(0, (now - lastFrameTime) / 1000));
     lastFrameTime = now;
 
     if (state === 'SCULPTING') {
@@ -1974,7 +2331,7 @@
       stateTimer -= dt;
       solver.pipeAngle += solver.omega * dt;
       if (stateTimer <= 0) {
-        document.getElementById('previewBanner').classList.add('hidden');
+        previewBannerEl.classList.add('hidden');
         state = 'SCULPTING';
       }
     } else if (state === 'SCULPTING') {
@@ -2007,33 +2364,35 @@
       if (p.life <= 0) particles.splice(i, 1);
     }
 
-    const timerEl = document.getElementById('timerVal');
-    timerEl.textContent = tutorialActive ? 'TRAIN' : roundTimeLeft.toFixed(1) + 's';
-    timerEl.classList.toggle('urgent', !tutorialActive && state === 'SCULPTING' && roundTimeLeft <= 8.0);
+    timerValEl.textContent = tutorialActive ? 'TRAIN' : roundTimeLeft.toFixed(1) + 's';
+    timerValEl.classList.toggle('urgent', !tutorialActive && state === 'SCULPTING' && roundTimeLeft <= 8.0);
 
     const evalStats = solver.evaluate();
-    document.getElementById('matchVal').textContent = evalStats.matchPct + '%';
-    document.getElementById('matchFill').style.width = evalStats.matchPct + '%';
+    matchValEl.textContent = evalStats.matchPct + '%';
+    matchFillEl.style.width = evalStats.matchPct + '%';
 
     const rpm = Math.round(Math.abs(solver.omega) * (60 / (2 * Math.PI)));
-    document.getElementById('rpmVal').textContent = rpm;
-    document.getElementById('rpmFill').style.width = Math.min(100, (rpm / 140) * 100) + '%';
+    rpmValEl.textContent = rpm;
+    rpmFillEl.style.width = Math.min(100, (rpm / 140) * 100) + '%';
 
     const stressPct = Math.round(solver.maxStress * 100);
-    document.getElementById('stressVal').textContent = stressPct + '%';
-    document.getElementById('stressFill').style.width = stressPct + '%';
+    stressValEl.textContent = stressPct + '%';
+    stressFillEl.style.width = stressPct + '%';
 
     const activeIdx = Math.round(solver.nozzleY * (N - 1));
     const activeTemp = Math.round(solver.rings[activeIdx].temperature);
-    const tempEl = document.getElementById('tempReadout');
-    tempEl.textContent = activeTemp + '°C';
-    tempEl.style.color = activeTemp > 950 ? '#fb923c' : activeTemp < 450 ? '#38bdf8' : '#f8fafc';
+    tempReadoutEl.textContent = activeTemp + '°C';
+    tempReadoutEl.style.color = activeTemp > 950 ? '#fb923c' : activeTemp < 450 ? '#38bdf8' : '#f8fafc';
 
     render();
     requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
+  window.addEventListener('load', () => {
+    resizeCanvas();
+    lastFrameTime = performance.now();
+    requestAnimationFrame(tick);
+  });
 })();
 </script>
 </body>
